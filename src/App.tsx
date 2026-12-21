@@ -8,7 +8,6 @@ import { PageNotFound } from './components/PageNotFound'
 import { AboutPage } from './components/AboutPage/AboutPage'
 import { NewsPage } from './components/NewsPage/NewsPage'
 import { BundleOverview } from './components/BundleOverview/BundleOverview';
-import { ContributionPage } from './components/ContributionPage/ContributionPage';
 
 function App() {
     return (
@@ -20,7 +19,6 @@ function App() {
                     <Route path="about" element={<AboutPage />} />
                     <Route path="news" element={<NewsPage />} />
                     <Route path="overview" element={<BundleOverview />} />
-                    <Route path="contribution" element={<ContributionPage />} />
                     <Route path="*" element={<PageNotFound />} />
                 </Routes>
             </HashRouter>
