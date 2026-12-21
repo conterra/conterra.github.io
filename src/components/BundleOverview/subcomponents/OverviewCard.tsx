@@ -1,4 +1,4 @@
-import { Card, CardBody, CardFooter, Image, Stack, Heading, Text, ButtonGroup, Button, Box, Modal, ModalOverlay, ModalContent, ModalBody, ModalCloseButton, useTheme } from '@chakra-ui/react';
+import { Card, CardBody, CardFooter, Image, Stack, Heading, Text, ButtonGroup, Button, Modal, ModalOverlay, ModalContent, ModalBody, ModalCloseButton } from '@chakra-ui/react';
 import { MdOpenInNew, MdOutlineExitToApp } from "react-icons/md";
 import { useState } from 'react';
 
@@ -10,6 +10,9 @@ interface OverviewCardProps {
 
 export const OverviewCard = ({ repository, controller }: OverviewCardProps) => {
     const [isOpen, setIsOpen] = useState(false);
+    const daysSinceUpdate = controller.getTimeDifferenceFromPush(repository.updated_at);
+    const lastUpdate = daysSinceUpdate === 0 ? 'heute' : `vor ${daysSinceUpdate} ${daysSinceUpdate === 1 ? 'Tag' : 'Tagen'}`;
+    const openIssues = `${repository.open_issues_count} ${repository.open_issues_count === 1 ? 'offenes Issue' : 'offene Issues'}`;
     const imageUrl = `https://raw.githubusercontent.com/conterra/${repository.name}/refs/heads/main/screenshot.png`;
     return (
         <Card
@@ -23,7 +26,9 @@ export const OverviewCard = ({ repository, controller }: OverviewCardProps) => {
         >
             <Image
                 objectFit='cover'
-                maxW={{ base: '100%', sm: '100%' }}
+                objectPosition='top'
+                sx={{ aspectRatio: '2 / 1' }}
+                w='100%'
                 src={imageUrl}
                 alt='Bundle Screenshot'
                 cursor='pointer'
@@ -50,20 +55,17 @@ export const OverviewCard = ({ repository, controller }: OverviewCardProps) => {
                 </ModalContent>
             </Modal>
             <Stack flex='1' justify='space-between'>
-                <CardBody flex='1'>
-                    <Heading textTransform='capitalize' size='sm'>
+                <CardBody flex='1' display='flex' flexDirection='column'>
+                    <Heading size='sm'>
                         {controller.formatRepositoryName(repository.name)}
                     </Heading>
                     <Text noOfLines={5} pt='2' fontSize='sm'>
                         {repository.description}
                     </Text>
-                </CardBody>
-                <Box px={6} pb={0}>
-                    <Text fontSize='sm'>
-                        Letztes Update {controller.getTimeDifferenceFromPush(repository.updated_at) === 0 ? 'heute' : `vor ${controller.getTimeDifferenceFromPush(repository.updated_at)} ${controller.getTimeDifferenceFromPush(repository.updated_at) === 1 ? 'Tag' : 'Tagen'}`},
-                        &nbsp;{repository.open_issues_count} {repository.open_issues_count === 1 ? 'offenes Issue' : 'offene Issues'}
+                    <Text fontSize='sm' color='gray.600' mt='auto' pt={4}>
+                        Letztes Update {lastUpdate}, {openIssues}
                     </Text>
-                </Box>
+                </CardBody>
                 <CardFooter mt='auto'>
                     <ButtonGroup width="100%" justifyContent={'space-around'}>
                         <Button leftIcon={<MdOpenInNew />} variant='solid' onClick={() => window.open(`${repository.svn_url}`, '_blank')}>

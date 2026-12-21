@@ -1,8 +1,9 @@
 import config from '../../config.json';
+import { formatBundleName } from '../../formatBundleName';
 
 export class BundleOverviewController {
     public formatRepositoryName(name: string): string {
-        return name.replace(/-/g, ' ').replace(/mapapps/g, '');
+        return formatBundleName(name);
     }
 
     public getTimeDifferenceFromPush(pushDate: string): number {

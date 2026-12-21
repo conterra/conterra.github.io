@@ -2,17 +2,24 @@
     "version": "2.0.0",
     "tasks": [
         {
+            "label": "Init",
+            "detail": "Initialize Developer Project (install dependencies)",
+            "type": "shell",
+            "command": "pnpm install",
+            "group": "build"
+        },
+        {
             "label": "Run",
             "detail": "Start Developer Project",
             "type": "shell",
-            "command": "npm start",
+            "command": "pnpm start",
             "group": "build"
         },
         {
             "label": "Deploy",
             "detail": "Deploy App",
             "type": "shell",
-            "command": "npm run deploy",
+            "command": "pnpm run deploy",
             "group": "build"
         }
     ]
