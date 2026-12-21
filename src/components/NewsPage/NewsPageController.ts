@@ -1,6 +1,8 @@
+import { formatBundleName } from '../../formatBundleName';
+
 export class NewsPageController {
     public formatRepositoryName(name: string): string {
-        return name.replace(/-/g, ' ').replace(/mapapps/g, '');
+        return formatBundleName(name);
     }
 
     public getDate(pushDate: string): string {

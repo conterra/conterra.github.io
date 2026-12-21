@@ -4,6 +4,7 @@ import { HashRouter, Routes, Route, Navigate } from "react-router-dom";
 import theme from './theme';
 
 import { NavigationBar } from './components/NavigationBar/NavigationBar'
+import { Footer } from './components/Footer/Footer'
 import { PageNotFound } from './components/PageNotFound'
 import { AboutPage } from './components/AboutPage/AboutPage'
 import { NewsPage } from './components/NewsPage/NewsPage'
@@ -21,6 +22,7 @@ function App() {
                     <Route path="overview" element={<BundleOverview />} />
                     <Route path="*" element={<PageNotFound />} />
                 </Routes>
+                <Footer />
             </HashRouter>
         </ChakraProvider>
     );

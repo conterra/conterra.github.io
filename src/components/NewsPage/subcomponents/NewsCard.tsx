@@ -33,7 +33,7 @@ export const NewsCard = ({ release, controller }: NewsCardProps) => {
         />
         <Stack flex='1' justify='space-between'>
             <CardBody flex='1'>
-                <Heading textTransform='capitalize' size="md">
+                <Heading size="md">
                     {controller.formatRepositoryName(release.repoTitle)}: {release.name} ({controller.getDate(release.published_at)})
                 </Heading>
                 <hr style={{ border: 0, borderTop: `1px solid ${theme.colors.gray[200]}`, margin: '5px' }} />

@@ -255,7 +255,7 @@ export const BundleOverview = () => {
                         aria-label="Back to top"
                         icon={<ArrowUpIcon />}
                         position="fixed"
-                        bottom="20px"
+                        bottom="68px"
                         right="20px"
                         size="lg"
                         colorScheme="blue"
